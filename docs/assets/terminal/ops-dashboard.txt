@@ -18,8 +18,8 @@ $ python.exe -m tdrive.cli ops-dashboard
       }
     ],
     "runtimes": {
-      "llama-server": "C:\\Users\\Raja\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\\llama-server.EXE",
-      "ollama": "C:\\Users\\Raja\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
+      "llama-server": "C:\\Users\\<user>\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\\llama-server.EXE",
+      "ollama": "C:\\Users\\<user>\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
     },
     "notes": [
       "GPU discovery currently supports NVIDIA via nvidia-smi.",
