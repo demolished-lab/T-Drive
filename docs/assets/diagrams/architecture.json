@@ -1,0 +1,452 @@
+{
+  "source": "AST import extraction from tdrive/**/*.py",
+  "module_count": 33,
+  "internal_edges": [
+    {
+      "from": "app",
+      "to": [
+        "backends.manager",
+        "cache",
+        "crypto",
+        "db",
+        "observer",
+        "planner",
+        "store"
+      ]
+    },
+    {
+      "from": "backends.base",
+      "to": []
+    },
+    {
+      "from": "backends.local",
+      "to": [
+        "backends.base",
+        "cache",
+        "models",
+        "retry"
+      ]
+    },
+    {
+      "from": "backends.manager",
+      "to": [
+        "backends.local",
+        "backends.telegram"
+      ]
+    },
+    {
+      "from": "backends.telegram",
+      "to": [
+        "backends.base",
+        "retry"
+      ]
+    },
+    {
+      "from": "cache",
+      "to": []
+    },
+    {
+      "from": "cli",
+      "to": [
+        "app",
+        "compute",
+        "config",
+        "containers",
+        "control",
+        "crypto",
+        "db",
+        "defaults",
+        "drive",
+        "infra",
+        "nodes",
+        "observer",
+        "onboard",
+        "operations",
+        "orchestration",
+        "streaming",
+        "sync",
+        "vfs",
+        "winfsp_mount",
+        "workloads"
+      ]
+    },
+    {
+      "from": "compute",
+      "to": []
+    },
+    {
+      "from": "config",
+      "to": [
+        "defaults"
+      ]
+    },
+    {
+      "from": "containers",
+      "to": [
+        "infra"
+      ]
+    },
+    {
+      "from": "control",
+      "to": []
+    },
+    {
+      "from": "crypto",
+      "to": []
+    },
+    {
+      "from": "db",
+      "to": []
+    },
+    {
+      "from": "defaults",
+      "to": [
+        "config"
+      ]
+    },
+    {
+      "from": "drive",
+      "to": []
+    },
+    {
+      "from": "gui",
+      "to": [
+        "app",
+        "cache",
+        "config",
+        "crypto",
+        "db",
+        "drive",
+        "launcher",
+        "observer",
+        "sync"
+      ]
+    },
+    {
+      "from": "infra",
+      "to": []
+    },
+    {
+      "from": "launcher",
+      "to": [
+        "config",
+        "db",
+        "observer",
+        "onboard"
+      ]
+    },
+    {
+      "from": "models",
+      "to": []
+    },
+    {
+      "from": "nodes",
+      "to": [
+        "compute",
+        "containers",
+        "infra"
+      ]
+    },
+    {
+      "from": "observer",
+      "to": []
+    },
+    {
+      "from": "onboard",
+      "to": [
+        "config",
+        "crypto",
+        "db",
+        "defaults"
+      ]
+    },
+    {
+      "from": "operations",
+      "to": [
+        "compute",
+        "infra",
+        "nodes"
+      ]
+    },
+    {
+      "from": "orchestration",
+      "to": [
+        "containers",
+        "infra",
+        "nodes",
+        "operations"
+      ]
+    },
+    {
+      "from": "planner",
+      "to": []
+    },
+    {
+      "from": "retry",
+      "to": []
+    },
+    {
+      "from": "store",
+      "to": [
+        "cache",
+        "crypto",
+        "planner",
+        "retry"
+      ]
+    },
+    {
+      "from": "streaming",
+      "to": []
+    },
+    {
+      "from": "sync",
+      "to": [
+        "cache",
+        "models",
+        "store"
+      ]
+    },
+    {
+      "from": "vfs",
+      "to": [
+        "store"
+      ]
+    },
+    {
+      "from": "watcher",
+      "to": [
+        "sync"
+      ]
+    },
+    {
+      "from": "winfsp_mount",
+      "to": []
+    },
+    {
+      "from": "workloads",
+      "to": []
+    }
+  ],
+  "rendered_edges": [
+    {
+      "from": "app",
+      "to": "backends.manager",
+      "relationship": "import"
+    },
+    {
+      "from": "app",
+      "to": "cache",
+      "relationship": "import"
+    },
+    {
+      "from": "app",
+      "to": "crypto",
+      "relationship": "import"
+    },
+    {
+      "from": "app",
+      "to": "db",
+      "relationship": "import"
+    },
+    {
+      "from": "app",
+      "to": "observer",
+      "relationship": "import"
+    },
+    {
+      "from": "app",
+      "to": "planner",
+      "relationship": "import"
+    },
+    {
+      "from": "app",
+      "to": "store",
+      "relationship": "import"
+    },
+    {
+      "from": "backends.local",
+      "to": "cache",
+      "relationship": "import"
+    },
+    {
+      "from": "backends.local",
+      "to": "retry",
+      "relationship": "import"
+    },
+    {
+      "from": "backends.manager",
+      "to": "backends.local",
+      "relationship": "import"
+    },
+    {
+      "from": "backends.manager",
+      "to": "backends.telegram",
+      "relationship": "import"
+    },
+    {
+      "from": "backends.telegram",
+      "to": "ext-telegram",
+      "relationship": "Telethon MTProto"
+    },
+    {
+      "from": "backends.telegram",
+      "to": "retry",
+      "relationship": "import"
+    },
+    {
+      "from": "cache",
+      "to": "ext-disk",
+      "relationship": "filesystem"
+    },
+    {
+      "from": "cli",
+      "to": "app",
+      "relationship": "import"
+    },
+    {
+      "from": "cli",
+      "to": "crypto",
+      "relationship": "import"
+    },
+    {
+      "from": "cli",
+      "to": "db",
+      "relationship": "import"
+    },
+    {
+      "from": "cli",
+      "to": "observer",
+      "relationship": "import"
+    },
+    {
+      "from": "cli",
+      "to": "onboard",
+      "relationship": "import"
+    },
+    {
+      "from": "cli",
+      "to": "vfs",
+      "relationship": "import"
+    },
+    {
+      "from": "cli",
+      "to": "winfsp_mount",
+      "relationship": "import"
+    },
+    {
+      "from": "db",
+      "to": "ext-sqlite",
+      "relationship": "sqlite3"
+    },
+    {
+      "from": "gui",
+      "to": "app",
+      "relationship": "import"
+    },
+    {
+      "from": "gui",
+      "to": "cache",
+      "relationship": "import"
+    },
+    {
+      "from": "gui",
+      "to": "crypto",
+      "relationship": "import"
+    },
+    {
+      "from": "gui",
+      "to": "db",
+      "relationship": "import"
+    },
+    {
+      "from": "gui",
+      "to": "launcher",
+      "relationship": "import"
+    },
+    {
+      "from": "gui",
+      "to": "observer",
+      "relationship": "import"
+    },
+    {
+      "from": "launcher",
+      "to": "db",
+      "relationship": "import"
+    },
+    {
+      "from": "launcher",
+      "to": "observer",
+      "relationship": "import"
+    },
+    {
+      "from": "launcher",
+      "to": "onboard",
+      "relationship": "import"
+    },
+    {
+      "from": "onboard",
+      "to": "crypto",
+      "relationship": "import"
+    },
+    {
+      "from": "onboard",
+      "to": "db",
+      "relationship": "import"
+    },
+    {
+      "from": "store",
+      "to": "cache",
+      "relationship": "import"
+    },
+    {
+      "from": "store",
+      "to": "crypto",
+      "relationship": "import"
+    },
+    {
+      "from": "store",
+      "to": "planner",
+      "relationship": "import"
+    },
+    {
+      "from": "store",
+      "to": "retry",
+      "relationship": "import"
+    },
+    {
+      "from": "vfs",
+      "to": "ext-disk",
+      "relationship": "staging/spool"
+    },
+    {
+      "from": "vfs",
+      "to": "store",
+      "relationship": "import"
+    },
+    {
+      "from": "winfsp_mount",
+      "to": "ext-winfsp",
+      "relationship": "mfusepy"
+    }
+  ],
+  "ops_modules_present": [
+    "nodes",
+    "orchestration",
+    "operations",
+    "infra",
+    "containers",
+    "compute",
+    "control",
+    "workloads"
+  ],
+  "ops_modules_imported_by_cli": [
+    "nodes",
+    "orchestration",
+    "operations",
+    "infra",
+    "containers",
+    "compute",
+    "control",
+    "workloads"
+  ]
+}

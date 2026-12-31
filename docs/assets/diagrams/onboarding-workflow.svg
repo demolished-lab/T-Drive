@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" viewBox="0 0 1440 560" role="img" aria-label="First-run setup path">
+  <defs><linearGradient id="wfBg" x1="0" y1="0" x2="1440" y2="560"><stop offset="0" stop-color="#030816"/><stop offset="1" stop-color="#08142B"/></linearGradient>
+  <pattern id="wfGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#7DD3FC" stroke-opacity="0.06"/></pattern></defs>
+  <rect width="1440" height="560" fill="url(#wfBg)"/><rect width="1440" height="560" fill="url(#wfGrid)"/>
+  <text x="60" y="82" font-family="Inter, Segoe UI, Arial" font-size="38" font-weight="850" letter-spacing="-1" fill="#F2FCFF">First-run setup path</text>
+  <text x="60" y="118" font-family="Inter, Segoe UI, Arial" font-size="19" fill="#91AED2">End users provide their own Telegram app credentials and phone sign-in; no distributor app is shared.</text>
+  
+        <g>
+          <rect x="60.0" y="210" width="210" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="94.0" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="94.0" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">1</text>
+          <text x="82.0" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Install</text>
+          <text x="82.0" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Python + FUSE/WinFsp</text>
+        </g><path d="M278.0 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M281.0 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="282.0" y="210" width="210" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="316.0" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="316.0" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">2</text>
+          <text x="304.0" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Credentials</text>
+          <text x="304.0" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">User's own api_id/hash</text>
+        </g><path d="M500.0 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M503.0 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="504.0" y="210" width="210" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="538.0" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="538.0" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">3</text>
+          <text x="526.0" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Phone</text>
+          <text x="526.0" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Telegram code sign-in</text>
+        </g><path d="M722.0 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M725.0 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="726.0" y="210" width="210" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="760.0" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="760.0" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">4</text>
+          <text x="748.0" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Channel</text>
+          <text x="748.0" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Private storage channel</text>
+        </g><path d="M944.0 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M947.0 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="948.0" y="210" width="210" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="982.0" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="982.0" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">5</text>
+          <text x="970.0" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Key</text>
+          <text x="970.0" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Local AES key + recovery</text>
+        </g><path d="M1166.0 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M1169.0 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="1170.0" y="210" width="210" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="1204.0" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="1204.0" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">6</text>
+          <text x="1192.0" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Mount</text>
+          <text x="1192.0" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">One-click T: drive</text>
+        </g>
+  <rect x="60" y="430" width="1320" height="72" rx="18" fill="#08182E" stroke="#A78BFA" stroke-opacity="0.28"/><text x="86" y="462" font-family="Inter, Segoe UI, Arial" font-size="16" font-weight="700" fill="#DDD6FE">Safety note</text><text x="86" y="486" font-family="Inter, Segoe UI, Arial" font-size="15" fill="#B8C9E2">The WinFsp MSI is SHA-256 verified before elevation; Telegram session and key files stay on the device.</text>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "brand": "T-Drive",
+  "version": "1.8.0",
+  "colors": {
+    "bg": {
+      "void": "#050A14",
+      "navy": "#0A1120",
+      "surface": "#0F192D",
+      "elevated": "#15223B",
+      "border": "#1F3154",
+      "border_subtle": "#162440"
+    },
+    "accent": {
+      "cyan": "#00D4FF",
+      "cyan_soft": "#38E4FF",
+      "blue": "#2563EB",
+      "blue_bright": "#3B82F6",
+      "violet": "#7C3AED",
+      "violet_soft": "#A78BFA"
+    },
+    "semantic": {
+      "ok": "#22C55E",
+      "warn": "#F59E0B",
+      "danger": "#EF4444"
+    },
+    "text": {
+      "primary": "#F1F5F9",
+      "secondary": "#94A3B8",
+      "muted": "#64748B"
+    }
+  },
+  "typography": {
+    "display": "'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif",
+    "sans": "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif",
+    "mono": "'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, monospace"
+  },
+  "radii": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "14px",
+    "xl": "20px"
+  }
+}

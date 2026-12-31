@@ -1,0 +1,44 @@
+$ python.exe -m tdrive.cli ops-dashboard
+{
+  "version": "1.8.0",
+  "generated_at": 1798728991.880748,
+  "local_resources": {
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "cpu_count": 12,
+    "ram_total_bytes": null,
+    "ram_available_bytes": null,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_total_mib": 6144,
+        "memory_free_mib": 6001,
+        "source": "nvidia-smi"
+      }
+    ],
+    "runtimes": {
+      "llama-server": "C:\\Users\\Raja\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\\llama-server.EXE",
+      "ollama": "C:\\Users\\Raja\\AppData\\Local\\Programs\\Ollama\\ollama.EXE"
+    },
+    "notes": [
+      "GPU discovery currently supports NVIDIA via nvidia-smi.",
+      "RAM estimates are advisory; actual fit depends on quantization, context, runtime and other workloads."
+    ]
+  },
+  "summary": {
+    "apps": 0,
+    "services_running": 0,
+    "services_unhealthy": 0,
+    "nodes_online": 0,
+    "active_reservations": 0
+  },
+  "apps": [],
+  "health": [],
+  "policies": [],
+  "nodes": [],
+  "placements": [],
+  "events": []
+}
+
+[exit 0]

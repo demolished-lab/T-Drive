@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "t-drive"
+version = "1.8.0"
+description = "A Telegram-backed hybrid personal storage drive for Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+  "platformdirs>=4.2",
+  "cryptography>=42",
+]
+
+[project.optional-dependencies]
+telegram = ["Telethon>=1.36,<2"]
+mount = ["mfusepy>=3.1.1,<4"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+tdrive = "tdrive.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tdrive*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

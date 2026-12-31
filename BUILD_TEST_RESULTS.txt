@@ -1,0 +1,26 @@
+T-Drive v1.8.0 build verification
+=================================
+
+Source baseline: verified T-Drive v1.7.0 release archive.
+
+Implemented:
+- Operator-triggered remote workload failover after two consecutive fresh OFFLINE observations.
+- Temporarily drains the failed node during replacement placement; restores its previous drain state.
+- Dispatches replacement before releasing old reservation; failed replacement leaves old placement intact.
+- Marks old placement LOST after successful replacement; records orphan-container warning.
+- Reconciliation releases resource reservations only after definitive STOPPED inspection; UNKNOWN retains reservations.
+
+Verification:
+- python -m compileall -q tdrive tests: PASS
+- Focused orchestration + operations tests: 14 passed
+- Full available suite: 71 passed, 2 skipped
+- Skips: Linux FUSE test requires platform support; Telethon mock test requires optional Telethon dependency.
+- Three optional-dependency test modules excluded: launcher/onboard (Telethon), observer (WinFSP/mfusepy).
+- CLI help smoke test: PASS (ops-failover registered).
+
+Limitations:
+- Failover is operator-triggered, not automatic.
+- Intended only for stateless workloads or workloads whose state is external/persisted elsewhere.
+- Two OFFLINE observations cannot prove the old container has stopped; a returning node may contain an orphan.
+- No data replication, exactly-once guarantee, live migration, dependency-aware health checks, or rolling deployment/rollback.
+- Real remote container failover was not executed in this build environment; tests cover control flow and guards.

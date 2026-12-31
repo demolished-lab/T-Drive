@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="T-Drive icon">
+  <defs>
+    <linearGradient id="fi-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F1B33"/>
+      <stop offset="100%" stop-color="#050A14"/>
+    </linearGradient>
+    <linearGradient id="fi-border" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#2563EB" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="fi-top" x1="20" y1="24" x2="108" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F7FF"/>
+      <stop offset="45%" stop-color="#38E4FF"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="fi-stem" x1="50" y1="46" x2="76" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="fi-ring" x1="16" y1="84" x2="112" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#fi-bg)" stroke="url(#fi-border)" stroke-width="2.5"/>
+  <path d="M24 80 C16 66, 32 48, 64 38 C90 29, 108 32, 110 43" fill="none" stroke="url(#fi-ring)" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <polygon points="28,28 100,28 94,46 22,46" fill="url(#fi-top)"/>
+  <polygon points="50,46 66,46 58,98 44,92" fill="url(#fi-stem)"/>
+  <polygon points="66,46 76,46 68,92 58,98" fill="#2563EB"/>
+  <path d="M110 43 C112 56, 92 74, 62 85 C35 94, 20 90, 24 80" fill="none" stroke="url(#fi-ring)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="109" cy="44" r="3" fill="#38E4FF"/>
+</svg>

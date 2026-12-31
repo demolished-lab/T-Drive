@@ -1,0 +1,58 @@
+$ python.exe -m tdrive.cli --help
+usage: tdrive [-h]
+              {init,setup,mount,mount-workspace,unmount,sync,sync-upload,status,telegram-login,export-key,pause,resume,verify,doctor,backup-metadata,selftest,import-key,model-list,model-prepare,workspace-create,llama-server,compute-info,runtime-list,model-check,stream,container-run,container-list,container-stop,container-inspect,container-logs,node-agent,node-add,node-list,node-deploy-static,node-check,node-container-run,node-container-list,node-container-inspect,node-container-stop,route-add,route-remove,route-list,route-check,route-caddyfile,ops-dashboard,ops-watch,ops-health,ops-recovery-policy,ops-recover,ops-place,ops-release,ops-dispatch,ops-stop,ops-reconcile,ops-failover,ops-workloads,node-drain,node-uncordon,prefetch} ...
+
+T-Drive hybrid storage
+
+positional arguments:
+  {init,setup,mount,mount-workspace,unmount,sync,sync-upload,status,telegram-login,export-key,pause,resume,verify,doctor,backup-metadata,selftest,import-key,model-list,model-prepare,workspace-create,llama-server,compute-info,runtime-list,model-check,stream,container-run,container-list,container-stop,container-inspect,container-logs,node-agent,node-add,node-list,node-deploy-static,node-check,node-container-run,node-container-list,node-container-inspect,node-container-stop,route-add,route-remove,route-list,route-check,route-caddyfile,ops-dashboard,ops-watch,ops-health,ops-recovery-policy,ops-recover,ops-place,ops-release,ops-dispatch,ops-stop,ops-reconcile,ops-failover,ops-workloads,node-drain,node-uncordon,prefetch}
+    model-list          List AI model assets stored in T-Drive
+    model-prepare       Materialize a stored model locally for inference
+    workspace-create    Create a creative-workspace folder template
+    llama-server        Launch a local llama.cpp server for a prepared model
+    compute-info        Detect local CPU, RAM, NVIDIA GPU and runtimes
+    runtime-list        Detect supported local inference runtimes
+    model-check         Estimate whether a local model can fit in available memory
+    stream              Serve a stored file over local HTTP with byte-range seeking
+    container-run       Run an isolated Docker/Podman workload (loopback ports only)
+    container-list      List local containers
+    container-stop      Stop a managed container
+    container-inspect   Inspect container health and state
+    container-logs      Show recent container logs
+    node-agent          Run an authenticated compute node agent
+    node-add            Register a remote compute node
+    node-list           List registered compute nodes
+    node-deploy-static  Deploy a static website to a registered remote node
+    node-check          Check remote node health or hardware
+    node-container-run  Deploy a constrained container workload to a remote node
+    node-container-list
+                        List containers on a remote node
+    node-container-inspect
+                        Inspect a remote container
+    node-container-stop
+                        Stop a remote container
+    route-add           Register a domain route to a loopback service
+    route-remove        Remove a registered domain route
+    route-list          List registered domain routes
+    route-check         Check registered backend health
+    route-caddyfile     Render a Caddyfile for operator-managed HTTPS ingress
+    ops-dashboard       Show unified infrastructure operations status
+    ops-watch           Continuously monitor services and apply enabled recovery policies
+    ops-health          Probe managed service health
+    ops-recovery-policy
+                        Configure guarded automatic service recovery
+    ops-recover         Evaluate and apply a configured recovery policy
+    ops-place           Reserve a workload on a resource-compatible node
+    ops-release         Release a workload resource reservation
+    ops-dispatch        Place and dispatch a constrained container workload
+    ops-stop            Stop a dispatched workload and release its reservation
+    ops-reconcile       Refresh the observed state of dispatched workloads
+    ops-failover        Recover a workload after two confirmed remote-node OFFLINE probes
+    ops-workloads       Show dispatched workloads and node maintenance state
+    node-drain          Prevent new workload placement on a node
+    node-uncordon       Allow new workload placement on a drained node
+
+options:
+  -h, --help            show this help message and exit
+
+[exit 0]

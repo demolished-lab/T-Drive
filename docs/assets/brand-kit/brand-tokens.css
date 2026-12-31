@@ -1,0 +1,40 @@
+/* T-Drive Brand Design Tokens — Extracted from visual references */
+:root {
+  /* Foundations */
+  --td-bg-void: #050A14;
+  --td-bg-navy: #0A1120;
+  --td-bg-surface: #0F192D;
+  --td-bg-elevated: #15223B;
+  --td-border: #1F3154;
+  --td-border-subtle: #162440;
+
+  /* Primary Accents */
+  --td-cyan: #00D4FF;
+  --td-cyan-soft: #38E4FF;
+  --td-blue: #2563EB;
+  --td-blue-bright: #3B82F6;
+
+  /* Restrained Highlight */
+  --td-violet: #7C3AED;
+  --td-violet-soft: #A78BFA;
+
+  /* Semantic */
+  --td-ok: #22C55E;
+  --td-warn: #F59E0B;
+  --td-danger: #EF4444;
+
+  /* Typography */
+  --td-text-primary: #F1F5F9;
+  --td-text-secondary: #94A3B8;
+  --td-text-muted: #64748B;
+
+  --td-font-display: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --td-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --td-font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, monospace;
+
+  /* Radii */
+  --td-radius-sm: 6px;
+  --td-radius-md: 10px;
+  --td-radius-lg: 14px;
+  --td-radius-xl: 20px;
+}

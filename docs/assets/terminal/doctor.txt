@@ -1,0 +1,22 @@
+$ python.exe -m tdrive.cli doctor
+{
+  "config": "ok",
+  "drive_letter": "T:",
+  "telegram_credentials": true,
+  "telegram_channel": true,
+  "session_file": true,
+  "encryption_key": true,
+  "recovery_key_copy": false,
+  "database": true,
+  "metadata_backups": 0,
+  "latest_metadata_backup": "",
+  "local_free": "106.5 GB",
+  "local_free_ok": true,
+  "winfsp": true,
+  "paused": false,
+  "pause_reason": "",
+  "pending": 0,
+  "telegram_tier": "free"
+}
+
+[exit 0]

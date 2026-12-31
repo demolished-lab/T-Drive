@@ -1,0 +1,19 @@
+$ python.exe -m tdrive.cli status
+{
+  "drive": "T:",
+  "backend": "telegram",
+  "encryption": true,
+  "telegram_configured": true,
+  "advertised_capacity": "1.0 PB",
+  "telegram_tier": "free",
+  "remote_used": "24.0 MB",
+  "remote_quota": "none",
+  "local_free": "106.5 GB",
+  "local_total": "474.5 GB",
+  "cache_used": "24.0 MB",
+  "pending": 0,
+  "watchdog_paused": false,
+  "watchdog_reason": ""
+}
+
+[exit 0]

@@ -1,0 +1,4 @@
+platformdirs>=4.2
+cryptography>=42
+Telethon>=1.36,<2
+mfusepy>=3.1.1,<4

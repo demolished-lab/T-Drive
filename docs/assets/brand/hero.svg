@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-label="T-Drive README hero">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1600" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#030816"/>
+      <stop offset="0.48" stop-color="#07162E"/>
+      <stop offset="1" stop-color="#080B1D"/>
+    </linearGradient>
+    <radialGradient id="heroCyan" cx="72%" cy="35%" r="55%">
+      <stop offset="0" stop-color="#0EA5E9" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heroViolet" cx="92%" cy="82%" r="42%">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7DD3FC" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="heroLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67E8F9" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#67E8F9" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="640" fill="url(#heroBg)"/>
+  <rect width="1600" height="640" fill="url(#grid)"/>
+  <rect width="1600" height="640" fill="url(#heroCyan)"/>
+  <rect width="1600" height="640" fill="url(#heroViolet)"/>
+
+  <!-- right-side infrastructure metaphor: encrypted chunks flowing into a channel -->
+  <g transform="translate(930 78)" opacity="0.98">
+    <path d="M40 360 C180 250 250 210 390 120" fill="none" stroke="url(#heroLine)" stroke-width="2.5" stroke-dasharray="8 12"/>
+    <path d="M20 420 C210 330 330 300 560 210" fill="none" stroke="url(#heroLine)" stroke-width="2" stroke-dasharray="4 14" opacity="0.65"/>
+    <g filter="url(#softGlow)">
+      <rect x="330" y="72" width="250" height="390" rx="28" fill="#07182F" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1.5"/>
+      <rect x="354" y="102" width="202" height="54" rx="14" fill="#0B2547" stroke="#67E8F9" stroke-opacity="0.28"/>
+      <circle cx="382" cy="129" r="8" fill="#22C55E"/>
+      <rect x="402" y="121" width="112" height="8" rx="4" fill="#BDEFFF" opacity="0.75"/>
+      <rect x="402" y="136" width="72" height="7" rx="3.5" fill="#5B7BA6"/>
+      <rect x="354" y="174" width="202" height="54" rx="14" fill="#0A1F3E" stroke="#3B82F6" stroke-opacity="0.25"/>
+      <circle cx="382" cy="201" r="8" fill="#38BDF8"/>
+      <rect x="402" y="193" width="132" height="8" rx="4" fill="#BDEFFF" opacity="0.62"/>
+      <rect x="402" y="208" width="88" height="7" rx="3.5" fill="#5B7BA6"/>
+      <rect x="354" y="246" width="202" height="54" rx="14" fill="#0A1B38" stroke="#8B5CF6" stroke-opacity="0.28"/>
+      <circle cx="382" cy="273" r="8" fill="#A78BFA"/>
+      <rect x="402" y="265" width="120" height="8" rx="4" fill="#DDD6FE" opacity="0.7"/>
+      <rect x="402" y="280" width="96" height="7" rx="3.5" fill="#5B7BA6"/>
+      <rect x="354" y="330" width="202" height="92" rx="18" fill="#061225" stroke="#67E8F9" stroke-opacity="0.22"/>
+      <text x="378" y="365" font-family="Inter, Segoe UI, Arial" font-size="15" font-weight="700" fill="#8DEFFF">WATCHDOG</text>
+      <rect x="378" y="382" width="154" height="8" rx="4" fill="#123056"/>
+      <rect x="378" y="382" width="118" height="8" rx="4" fill="#22D3EE"/>
+      <text x="378" y="410" font-family="Inter, Segoe UI, Arial" font-size="13" fill="#9DB8D8">headroom · rate limits · repair</text>
+    </g>
+    <g>
+      <rect x="20" y="250" width="126" height="78" rx="18" fill="#081A33" stroke="#67E8F9" stroke-opacity="0.42"/>
+      <path d="M52 286h62M52 302h42" stroke="#BFF6FF" stroke-width="5" stroke-linecap="round"/>
+      <rect x="72" y="150" width="126" height="78" rx="18" fill="#0A1D3D" stroke="#3B82F6" stroke-opacity="0.42"/>
+      <path d="M104 186h62M104 202h42" stroke="#BFF6FF" stroke-width="5" stroke-linecap="round"/>
+      <rect x="150" y="330" width="126" height="78" rx="18" fill="#101A3D" stroke="#A78BFA" stroke-opacity="0.42"/>
+      <path d="M182 366h62M182 382h42" stroke="#E9D5FF" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- left identity and copy -->
+  <g transform="translate(76 70)">
+    <rect x="0" y="0" width="286" height="38" rx="19" fill="#07182E" stroke="#22D3EE" stroke-opacity="0.32"/>
+    <circle cx="22" cy="19" r="5" fill="#22D3EE"/>
+    <text x="38" y="25" font-family="Inter, Segoe UI, Arial" font-size="15" font-weight="750" letter-spacing="1.8" fill="#A5F3FC">TELEGRAM-BACKED VIRTUAL DRIVE</text>
+
+    <g transform="translate(0 62)">
+      <g transform="scale(0.72)"><defs>
+        <linearGradient id="tdT" x1="31" y1="22" x2="91" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#2EA8FF"/></linearGradient>
+        <linearGradient id="tdOrbit" x1="12" y1="88" x2="116" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#67E8F9"/><stop offset="0.52" stop-color="#2F8CFF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+      </defs>
+  <g>
+    <ellipse cx="64" cy="69" rx="51" ry="18.5" transform="rotate(-18 64 69)"
+             fill="none" stroke="url(#tdOrbit)" stroke-width="6.5" stroke-linecap="round" opacity="0.96"/>
+    <path d="M27 26h75l-8.5 17.5H69.5V104H50.5V43.5H35z" fill="url(#tdT)"/>
+    <path d="M76 26h26l-8.5 17.5H76z" fill="#67E8F9" opacity="0.72"/>
+    <path d="M50.5 43.5h19V104h-19z" fill="#0B2A5B" opacity="0.16"/>
+    <circle cx="106.5" cy="51.5" r="4.2" fill="#A78BFA"/>
+    <circle cx="22.5" cy="85.5" r="3.6" fill="#67E8F9"/>
+    <circle cx="91" cy="91" r="2.4" fill="#E0F2FE" opacity="0.9"/>
+  </g></g>
+      <text x="112" y="82" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="850" letter-spacing="-4" fill="#F4FCFF">T-Drive</text>
+    </g>
+
+    <text x="4" y="210" font-family="Inter, Segoe UI, Arial" font-size="34" font-weight="700" fill="#DDF7FF">A normal drive letter. A cloud-scale backend.</text>
+    <text x="4" y="250" font-family="Inter, Segoe UI, Arial" font-size="21" fill="#9DB8D8">Files are chunked, AES-256-GCM encrypted, fetched on demand,</text>
+    <text x="4" y="280" font-family="Inter, Segoe UI, Arial" font-size="21" fill="#9DB8D8">and protected by an honest local-space and rate-limit watchdog.</text>
+
+    <g>
+      <rect x="4" y="318" width="238" height="42" rx="21" fill="#08182E" stroke="#67E8F9" stroke-opacity="0.34"/>
+      <circle cx="26" cy="339" r="4" fill="#67E8F9"/>
+      <text x="40" y="345" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="650" fill="#DDF7FF">1 PB virtual capacity</text>
+    </g>
+    <g>
+      <rect x="258" y="318" width="286" height="42" rx="21" fill="#08182E" stroke="#38BDF8" stroke-opacity="0.34"/>
+      <circle cx="280" cy="339" r="4" fill="#38BDF8"/>
+      <text x="294" y="345" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="650" fill="#DDF7FF">Adaptive 2 GB / 4 GB chunks</text>
+    </g>
+    <g>
+      <rect x="558" y="318" width="238" height="42" rx="21" fill="#08182E" stroke="#A78BFA" stroke-opacity="0.34"/>
+      <circle cx="580" cy="339" r="4" fill="#A78BFA"/>
+      <text x="594" y="345" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="650" fill="#DDF7FF">FloodWait autopilot</text>
+    </g>
+    <g>
+      <rect x="4" y="374" width="252" height="42" rx="21" fill="#08182E" stroke="#38BDF8" stroke-opacity="0.34"/>
+      <circle cx="26" cy="395" r="4" fill="#38BDF8"/>
+      <text x="40" y="401" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="650" fill="#DDF7FF">Chunk + file dedupe</text>
+    </g>
+    <g>
+      <rect x="270" y="374" width="270" height="42" rx="21" fill="#08182E" stroke="#22C55E" stroke-opacity="0.34"/>
+      <circle cx="292" cy="395" r="4" fill="#22C55E"/>
+      <text x="306" y="401" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="650" fill="#DDF7FF">Integrity audit &amp; repair</text>
+    </g>
+    <g>
+      <rect x="554" y="374" width="242" height="42" rx="21" fill="#08182E" stroke="#67E8F9" stroke-opacity="0.34"/>
+      <circle cx="576" cy="395" r="4" fill="#67E8F9"/>
+      <text x="590" y="401" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="650" fill="#DDF7FF">One-click Windows start</text>
+    </g>
+  </g>
+
+  <!-- truthful architecture strip -->
+  <g transform="translate(80 548)">
+    <rect x="0" y="-28" width="1440" height="72" rx="20" fill="#04101F" fill-opacity="0.78" stroke="#38BDF8" stroke-opacity="0.18"/>
+    <g font-family="Inter, Segoe UI, Arial" font-size="16" font-weight="700" fill="#DDF7FF">
+      <text x="34" y="15">Windows / Explorer</text>
+      <text x="250" y="15">WinFsp · VFS</text>
+      <text x="452" y="15">Chunk Store</text>
+      <text x="640" y="15">Encrypt · Dedupe · Verify</text>
+      <text x="930" y="15">Telegram channel</text>
+      <text x="1180" y="15">Observer watchdog</text>
+    </g>
+    <g stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2">
+      <path d="M190 8h42"/><path d="M382 8h42"/><path d="M574 8h42"/><path d="M850 8h58"/><path d="M1100 8h58"/>
+    </g>
+    <g fill="#67E8F9"><circle cx="232" cy="8" r="4"/><circle cx="424" cy="8" r="4"/><circle cx="616" cy="8" r="4"/><circle cx="908" cy="8" r="4"/><circle cx="1158" cy="8" r="4"/></g>
+  </g>
+</svg>

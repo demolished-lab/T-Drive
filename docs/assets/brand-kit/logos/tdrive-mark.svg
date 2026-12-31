@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="T-Drive logo mark">
+  <defs>
+    <linearGradient id="td-top-bar" x1="16" y1="24" x2="112" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2F6FF"/>
+      <stop offset="38%" stop-color="#38E4FF"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="td-stem-left" x1="50" y1="44" x2="64" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F8FF"/>
+      <stop offset="55%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="td-stem-right" x1="64" y1="44" x2="80" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="65%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="td-orbit" x1="10" y1="86" x2="118" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.95"/>
+      <stop offset="48%" stop-color="#2563EB" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <!-- Orbital ring back segment -->
+  <path d="M18 82 C10 68, 28 46, 62 34 C92 24, 114 28, 116 40" fill="none" stroke="url(#td-orbit)" stroke-width="5.5" stroke-linecap="round" opacity="0.55"/>
+  <!-- T Top Bar (slight forward geometric shear matching reference) -->
+  <polygon points="24,26 104,26 98,46 66,46 58,46 18,46" fill="url(#td-top-bar)"/>
+  <!-- T Left Facet Stem -->
+  <polygon points="50,46 66,46 58,104 42,96" fill="url(#td-stem-left)"/>
+  <!-- T Right Facet Stem (depth bevel) -->
+  <polygon points="66,46 78,46 70,96 58,104" fill="url(#td-stem-right)"/>
+  <!-- Subtle crisp edge highlight on T crest -->
+  <line x1="25" y1="27.5" x2="102" y2="27.5" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Orbital swoosh front arc -->
+  <path d="M116 40 C118 55, 96 76, 62 88 C32 98, 14 94, 18 82" fill="none" stroke="url(#td-orbit)" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Network node accent dot on orbit -->
+  <circle cx="114.5" cy="41.5" r="3.2" fill="#38E4FF"/>
+</svg>

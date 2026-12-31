@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" viewBox="0 0 1440 560" role="img" aria-label="Write-to-Telegram upload path">
+  <defs><linearGradient id="wfBg" x1="0" y1="0" x2="1440" y2="560"><stop offset="0" stop-color="#030816"/><stop offset="1" stop-color="#08142B"/></linearGradient>
+  <pattern id="wfGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#7DD3FC" stroke-opacity="0.06"/></pattern></defs>
+  <rect width="1440" height="560" fill="url(#wfBg)"/><rect width="1440" height="560" fill="url(#wfGrid)"/>
+  <text x="60" y="82" font-family="Inter, Segoe UI, Arial" font-size="38" font-weight="850" letter-spacing="-1" fill="#F2FCFF">Write-to-Telegram upload path</text>
+  <text x="60" y="118" font-family="Inter, Segoe UI, Arial" font-size="19" fill="#91AED2">Normal file saves are staged or streamed, chunked, protected, journaled and committed as encrypted manifests.</text>
+  
+        <g>
+          <rect x="60.0" y="210" width="185" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="94.0" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="94.0" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">1</text>
+          <text x="82.0" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Write</text>
+          <text x="82.0" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Explorer/app writes to T:</text>
+        </g><path d="M253.0 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M256.0 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="249.16666666666666" y="210" width="185" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="283.16666666666663" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="283.16666666666663" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">2</text>
+          <text x="271.16666666666663" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">VFS</text>
+          <text x="271.16666666666663" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">WinFsp maps file ops</text>
+        </g><path d="M442.16666666666663 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M445.16666666666663 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="438.3333333333333" y="210" width="185" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="472.3333333333333" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="472.3333333333333" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">3</text>
+          <text x="460.3333333333333" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Chunk</text>
+          <text x="460.3333333333333" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Adaptive 4–16 MiB blocks</text>
+        </g><path d="M631.3333333333333 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M634.3333333333333 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="627.5" y="210" width="185" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="661.5" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="661.5" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">4</text>
+          <text x="649.5" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Protect</text>
+          <text x="649.5" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">AES-GCM + SHA-256</text>
+        </g><path d="M820.5 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M823.5 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="816.6666666666666" y="210" width="185" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="850.6666666666666" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="850.6666666666666" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">5</text>
+          <text x="838.6666666666666" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Dedupe</text>
+          <text x="838.6666666666666" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Whole-file/chunk hashes</text>
+        </g><path d="M1009.6666666666666 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M1012.6666666666666 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="1005.8333333333333" y="210" width="185" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="1039.8333333333333" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="1039.8333333333333" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">6</text>
+          <text x="1027.8333333333333" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Telegram</text>
+          <text x="1027.8333333333333" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Private channel documents</text>
+        </g><path d="M1198.8333333333333 285 h10" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/><path d="M1201.8333333333333 278 l9 7 -9 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <rect x="1195.0" y="210" width="185" height="150" rx="22" fill="#07182E" stroke="#38BDF8" stroke-opacity="0.32"/>
+          <circle cx="1229.0" cy="246" r="18" fill="#0B2A52" stroke="#67E8F9" stroke-opacity="0.55"/>
+          <text x="1229.0" y="253" text-anchor="middle" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#A5F3FC">7</text>
+          <text x="1217.0" y="292" font-family="Inter, Segoe UI, Arial" font-size="18" font-weight="800" fill="#E8FBFF">Manifest</text>
+          <text x="1217.0" y="320" font-family="Inter, Segoe UI, Arial" font-size="13.5" fill="#91AED2">Append-only revision</text>
+        </g>
+  <rect x="60" y="430" width="1320" height="72" rx="18" fill="#08182E" stroke="#A78BFA" stroke-opacity="0.28"/><text x="86" y="462" font-family="Inter, Segoe UI, Arial" font-size="16" font-weight="700" fill="#DDD6FE">Safety note</text><text x="86" y="486" font-family="Inter, Segoe UI, Arial" font-size="15" fill="#B8C9E2">The observer can pause before unsafe disk/quota conditions; completed chunks are journaled for resume.</text>
+</svg>

@@ -1,0 +1,29 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual env / local tooling
+.venv/
+venv/
+.edge-brand-profile/
+
+# Local runtime state / secrets
+.tdrive-infrastructure/
+*.session
+*.session-journal
+config.json
+recovery-key.txt
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
