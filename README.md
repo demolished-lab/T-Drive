@@ -11,7 +11,7 @@
   <a href="#quick-start-windows">Quick start</a> ·
   <a href="#validation">Validation</a> ·
   <a href="#security--limits">Security & limits</a> ·
-  <a href="docs/brand-kit/BRAND_SYSTEM.md">Brand kit</a>
+  <a href="docs/brand-kit/BRAND_SYSTEM.md">Brand reference</a>
 </p>
 
 <p align="center">
@@ -149,7 +149,7 @@ Reproduce locally:
 tdrive/                Core package (VFS, store, backends, observer, CLI, GUI, ops)
 scripts/               Install/start/validation and asset generation scripts
 docs/assets/           Brand assets, diagrams, real screenshots, terminal captures
-docs/brand-kit/        Supplied brand reference kit (logos/icons/tokens) used as starting point
+docs/brand-reference/  Supplied brand reference (logos/icons/tokens); unused screenshots trimmed
 tests/                 Pytest suite
 ```
 

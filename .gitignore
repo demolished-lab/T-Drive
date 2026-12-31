@@ -27,3 +27,7 @@ recovery-key.txt
 Thumbs.db
 .vscode/
 .idea/
+
+# local temp
+.tdrive_mount_pid.txt
+
