@@ -46,24 +46,11 @@ T-Drive mounts a normal local drive letter/folder while storing file data as enc
 
 ## Architecture
 
-<p align="center">
-  <img src="docs/assets/diagrams/architecture.png" alt="T-Drive verified architecture diagram" width="100%">
-</p>
-
-The diagram is generated from AST import relationships (`scripts/generate_architecture.py`) and curated for readability. The core data path is: **Explorer/app -> WinFsp/FUSE adapter -> VFS -> chunk store/cache/crypto/db -> Telegram backend**. The watchdog observes local/queue/rate-limit state and controls pacing/pause behavior.
+The diagram is generated from AST import relationships (scripts/generate_architecture.py) and curated for readability. The core data path is: **Explorer/app -> WinFsp/FUSE adapter -> VFS -> chunk store/cache/crypto/db -> Telegram backend**. The watchdog observes local/queue/rate-limit state and controls pacing/pause behavior.
 
 ## Real screenshots
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/assets/screenshots/explorer-t-drive.png" alt="T-Drive mounted as T: in Windows Explorer (real mount)" width="100%"><br><sub>Real mounted drive in Windows Explorer (WinFsp). File names shown are from actual test data.</sub></td>
-    <td width="50%"><img src="docs/assets/screenshots/gui-desktop.png" alt="T-Drive desktop GUI (real Tkinter window)" width="100%"><br><sub>Real desktop GUI (<code>run_gui.py</code>, Tkinter). Basic transfer/queue/history view.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/assets/screenshots/cli-status.png" alt="Real tdrive status output" width="100%"><br><sub>Real <code>tdrive status</code> output captured on Windows.</sub></td>
-    <td width="50%"><img src="docs/assets/screenshots/cli-doctor.png" alt="Real tdrive doctor output" width="100%"><br><sub>Real <code>tdrive doctor</code> output captured on Windows.</sub></td>
-  </tr>
-</table>
+Real Windows evidence is stored in docs/assets/screenshots/ (Explorer mount, GUI, and CLI captures) and docs/assets/terminal/ (command output).
 ## Quick start (Windows)
 
 ### 1. Install
