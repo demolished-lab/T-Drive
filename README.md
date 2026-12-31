@@ -1,4 +1,8 @@
-﻿<p align="center">
+<p align="center">
+  <img src="docs/assets/brand/logo.svg" alt="T-Drive logo" width="120">
+</p>
+
+<p align="center">
   <img src="docs/assets/brand/hero.png" alt="T-Drive — Telegram-backed virtual drive with honest local watchdog" width="100%">
 </p>
 

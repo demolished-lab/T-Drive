@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" fill="none" role="img" aria-label="T-Drive wordmark">
+  <defs>
+    <linearGradient id="td-wm-grad" x1="0" y1="0" x2="360" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="72%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#38E4FF"/>
+    </linearGradient>
+  </defs>
+  <text x="8" y="59" font-family="'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="60" font-weight="700" letter-spacing="-0.02em" fill="url(#td-wm-grad)">T-Drive</text>
+  <rect x="10" y="69" width="44" height="3.5" rx="1.75" fill="#00D4FF"/>
+</svg>
