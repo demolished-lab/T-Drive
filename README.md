@@ -3,15 +3,16 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/brand/hero.png" alt="T-Drive — Telegram-backed virtual drive with honest local watchdog" width="100%">
+  <img src="docs/assets/brand/hero.png" alt="T-Drive ? Telegram-backed virtual drive with honest local watchdog" width="100%">
 </p>
 
 <p align="center">
-  <a href="docs/assets/diagrams/architecture.svg">Architecture</a> ·
-  <a href="#quick-start-windows">Quick start</a> ·
-  <a href="#validation">Validation</a> ·
-  <a href="#security--limits">Security & limits</a> ·
-  <a href="docs/brand-kit/BRAND_SYSTEM.md">Brand reference</a>
+  <a href="#architecture">Architecture</a> ?
+  <a href="#quick-start-windows">Quick start</a> ?
+  <a href="#cli-reference">CLI</a> ?
+  <a href="#security-model">Security</a> ?
+  <a href="#limitations--support-matrix">Limitations</a> ?
+  <a href="docs/brand-reference/BRAND_SYSTEM.md">Brand reference</a>
 </p>
 
 <p align="center">
@@ -24,33 +25,72 @@
 
 # T-Drive
 
-T-Drive mounts a normal local drive letter/folder while storing file data as encrypted chunks in a backend you control. The default backend is Telegram (a private channel on your own account). Files are written through a local VFS, split into chunks, encrypted with AES-256-GCM, uploaded as documents, and fetched back on demand.
+T-Drive is a **hybrid personal storage and infrastructure operations platform**. It mounts encrypted remote storage as a normal virtual drive, and it also includes operator tools for compute nodes, constrained container workloads, routing, and guarded recovery/failover workflows.
 
-> **The 1 PB number is a virtual capacity display.** T-Drive can advertise `1.0 PB free of 1.0 PB` (Tele2Drive-style) so the drive feels spacious, but the watchdog enforces real limits honestly: local disk headroom, cache eviction, upload pause/resume, rate-limit pacing, and optional remote quota caps. Telegram has no public quota API and real account/anti-abuse limits still apply.
+It is intentionally documented as two connected planes:
 
-## What it is
+| Plane | Responsibility | Current implementation |
+|---|---|---|
+| **Storage plane** | Store, retrieve, verify, and mount files | Telegram-backed chunked storage, AES-256-GCM encryption, manifests, cache, WinFsp/FUSE VFS, watchdog |
+| **Operations plane** | Manage compute resources and workloads | Hardware/runtime discovery, authenticated node agent, static deploy, container lifecycle, routes, ops dashboard, placement, reconciliation, operator-triggered failover |
 
-- **Virtual drive, real files.** WinFsp/FUSE mount with normal file operations (`open/read/write/rename/delete/statfs`).
-- **Encrypted chunk storage.** AES-256-GCM per chunk, SHA-256 verification, append-only manifests, rollback/repair via `tdrive verify`.
-- **Telegram backend (default).** Uses your own Telegram app credentials and your own private channel. No distributor credentials are bundled.
-- **Honest watchdog.** Samples disk/cache/queue/rate-limit state and pauses before unsafe local conditions; resumes when safe.
-- **Transfer-aware.** Adaptive 2 GB/4 GB Telegram blob sizing by detected tier, bounded parallel transfers, FloodWait-aware retry, chunk/file dedupe, optional sequential streaming upload mode.
-- **Local-first extras.** Desktop GUI, local HTTP range streaming, local compute/runtime helpers, and an experimental infra/ops layer (node agent, routes, container/workload commands) for advanced users.
+> **Honest scope:** T-Drive is not a fully managed cloud provider. Telegram is used as a storage backend (not compute). Public hosting, automatic self-healing, stateful replication, and unlimited/permanent storage are **not** claimed.
 
-## What it is not
+> **The 1 PB number is a virtual capacity display.** T-Drive can advertise `1.0 PB free of 1.0 PB` so the drive feels spacious, but the watchdog enforces real limits honestly: local disk headroom, cache eviction, upload pause/resume, FloodWait pacing, and optional remote quota caps.
 
-- Not unlimited real storage. Telegram is a third-party backend with real limits and policies.
-- Not a backup guarantee. Keep independent copies of important files.
-- Not a hosted cloud product. The included node/container/ops commands are local/operator tools, not a managed platform.
-- Not a claim that Telegram can execute models or run compute workloads. Model/runtime execution is local.
+## At-a-glance capabilities
+
+### Storage and file management
+- Telegram-backed storage backend (private channel on your own account).
+- AES-256-GCM per-chunk authenticated encryption + SHA-256 verification.
+- Chunked, resumable transfers; append-only manifests/revision history.
+- Local verified chunk cache (LRU) and on-demand/range reads.
+- Virtual filesystem mount (WinFsp on Windows, FUSE path on Linux/macOS).
+- Duplicate detection (whole-file/chunk dedupe) and `verify` repair/rollback.
+- Optional sequential streaming-upload mode for large new files.
+
+### Reliability and resource management
+- Observer watchdog (disk headroom, cache eviction, pause/resume, pacing).
+- Adaptive chunk planning and Telegram FloodWait handling.
+- Soft remote quota (`remote_quota_gb`) when configured.
+- Persistent ops snapshots/reservations; node drain/uncordon.
+- Workload reconciliation and guarded operator-triggered failover.
+
+### Infrastructure operations
+- Authenticated remote compute node agent (health/inventory + constrained endpoints).
+- Static website deployment to a registered node.
+- Constrained Docker/Podman workload management (local/remote).
+- Local service health monitoring and opt-in guarded recovery.
+- Domain-to-local-service route registry and Caddyfile generation.
+- Resource-aware placement/dispatch for container-image workloads.
+
+### Compute utilities
+- CPU/RAM and NVIDIA GPU discovery (best-effort).
+- `llama-server` / Ollama runtime detection.
+- Advisory model memory-fit estimates.
+- Model asset listing/preparation helpers and local runtime launch helpers.
+
+## What can I actually do with T-Drive?
+
+| Scenario | Workflow | Relevant components |
+|---|---|---|
+| Personal encrypted remote drive | Mount `T:` / a FUSE folder and use files normally | VFS, store, Telegram backend, cache |
+| Large file storage/transfer | Upload/retrieve large files as verified chunks; resume after interruption | planner, store, retry/FloodWait, manifests |
+| Encrypted asset backup (personal) | Store files encrypted before backend upload; keep recovery key offline | crypto, manifests, `export-key`/`import-key` |
+| AI model library | Store model files and check local hardware/runtime fit | workloads, compute, `model-*` commands |
+| Static website deployment | Register a node and deploy a static site archive/folder | nodes, infra, `node-deploy-static` |
+| Constrained container workload | Run/inspect/stop an approved container workload | containers, nodes, orchestration |
+| Maintenance window | Drain a node so no new workloads are scheduled | `node-drain` / `node-uncordon` |
+| Guarded recovery | Trigger failover only after conservative offline observations | operations, orchestration, `ops-reconcile` / `ops-failover` |
 
 ## Architecture
 
-The diagram is generated from AST import relationships (scripts/generate_architecture.py) and curated for readability. The core data path is: **Explorer/app -> WinFsp/FUSE adapter -> VFS -> chunk store/cache/crypto/db -> Telegram backend**. The watchdog observes local/queue/rate-limit state and controls pacing/pause behavior.
+The diagram is generated from AST import relationships (`scripts/generate_architecture.py`) and curated for readability. The core data path is: **Explorer/app -> WinFsp/FUSE adapter -> VFS -> chunk store/cache/crypto/db -> Telegram backend**. The watchdog observes local/queue/rate-limit state and controls pacing/pause behavior.
 
 ## Real screenshots
 
-Real Windows evidence is stored in docs/assets/screenshots/ (Explorer mount, GUI, and CLI captures) and docs/assets/terminal/ (command output).
+Real Windows evidence is stored in `docs/assets/screenshots/` (Explorer mount, GUI, and CLI captures) and `docs/assets/terminal/` (command output).
+
 ## Quick start (Windows)
 
 ### 1. Install
@@ -61,7 +101,7 @@ python scripts/install.py
 ```
 PowerShell alternative: `powershell -ExecutionPolicy Bypass -File scripts\install_windows.ps1`
 
-The installer creates a local venv, installs dependencies, and creates a Desktop launcher. It does **not** install or share Telegram app credentials.
+The installer creates a local venv, installs dependencies, and can create a Desktop launcher. It does **not** ship Telegram credentials.
 
 ### 2. First run (one-time)
 Run `T-Drive` from Desktop, or:
@@ -75,67 +115,86 @@ First run will:
 4. Create a private Telegram storage channel and local encryption key.
 5. Mount the drive (default `T:`).
 
-Keep the recovery key offline (`%LOCALAPPDATA%\T-Drive\T-Drive\recovery-key.txt` by default). Losing the key means encrypted data cannot be recovered.
+Keep the recovery key offline (`%LOCALAPPDATA%\T-Drive\T-Drive\recovery-key.txt` by default).
 
-### 3. Use it
+### 3. Use
 Copy files into `T:` like a normal drive. Use `tdrive status` / `tdrive doctor` to inspect state.
 
-## Common commands
-
-```powershell
-.\.venv\Scripts\python.exe -m tdrive.cli setup
-.\.venv\Scripts\python.exe -m tdrive.cli mount
-.\.venv\Scripts\python.exe -m tdrive.cli status
-.\.venv\Scripts\python.exe -m tdrive.cli doctor
-.\.venv\Scripts\python.exe -m tdrive.cli verify
-.\.venv\Scripts\python.exe -m tdrive.cli backup-metadata
+## Linux/macOS (FUSE path)
+```bash
+python3 scripts/install.py
+./scripts/start_tdrive.sh
 ```
+The FUSE path exists in code; platform-specific validation is still recommended on the target machine.
 
-Useful commands also include: `prefetch`, `selftest`, `pause/resume`, `export-key/import-key`, `stream`, `compute-info`, `model-list/model-prepare`, and the experimental `node-*` / `ops-*` / `route-*` commands.
+## CLI reference
 
-## How it works
+Full command names/flags: `python -m tdrive.cli --help`.
 
-| Write path | Read path |
+| Command family | Examples | Purpose |
+|---|---|---|
+| Storage/setup | `init`, `setup`, `mount`, `unmount`, `mount-workspace` | Configure/mount the drive |
+| Sync/status | `sync`, `sync-upload`, `status`, `doctor`, `selftest` | Inspect and sync local state |
+| Security/data | `export-key`, `import-key`, `verify`, `backup-metadata`, `prefetch` | Key handling and integrity/backup |
+| Compute/models | `compute-info`, `runtime-list`, `model-check`, `model-list`, `model-prepare`, `llama-server` | Local hardware/runtime/model helpers |
+| Streaming/services | `stream`, `service-create/start/stop`, `web-serve` | Local range streaming / local service helpers |
+| Containers | `container-run/list/inspect/logs/stop` | Local Docker/Podman lifecycle |
+| Nodes/deploy | `node-agent`, `node-add/list/check`, `node-deploy-static`, `node-container-*` | Authenticated remote node operations |
+| Routes/control | `route-add/remove/list/check/caddyfile` | Local route registry + Caddyfile generation |
+| Ops/orchestration | `ops-dashboard/watch/health/recover`, `ops-place/release`, `ops-dispatch/stop/reconcile/failover/workloads`, `node-drain/uncordon` | Guarded operations and workload control |
+
+## Security model
+
+- **Encryption:** chunks are encrypted with AES-256-GCM; manifests/chunks are verified (SHA-256 / authenticated decrypt).
+- **Local secrets:** Telegram `api_id/api_hash`, session, SQLite DB, and encryption keys stay on your device. The app applies best-effort local file hardening.
+- **Recovery key:** export/store it offline. Losing the key means encrypted data cannot be recovered.
+- **Node agent:** bearer-token authenticated; use TLS for non-loopback access; do not expose publicly without hardening.
+- **Remote execution boundary:** node/container endpoints are constrained; no arbitrary remote shell endpoint is provided.
+- **Containers are third-party code:** review images, pin trusted digests, keep mounts minimal/read-only where possible.
+- **Limitations:** no Windows DPAPI/explicit ACL key-vault integration is implemented; Telegram session files remain sensitive.
+
+See `SECURITY.md` for reporting and handling guidance.
+
+## Limitations & support matrix
+
+| Area | Current status |
 |---|---|
-| <img src="docs/assets/diagrams/upload-workflow.png" alt="Upload workflow" width="100%"> | <img src="docs/assets/diagrams/read-workflow.png" alt="Read workflow" width="100%"> |
+| Python | 3.11+ (project metadata) |
+| Windows + WinFsp | Implemented; validated on Windows in this workspace (local selftest/tests) |
+| Linux/macOS + FUSE | Implemented path exists; target-platform validation required |
+| Telegram backend | Real-account dependent; rate limits/FloodWait/network apply |
+| 1 PB capacity | Virtual display only; not Telegram quota |
+| Public web hosting | Not built-in; Caddy/DNS/TLS/firewall are operator-managed |
+| Automatic failover/self-healing | Not automatic; failover is operator-triggered and guarded |
+| Stateful replication / exactly-once | Not implemented |
+| Windows key protection | DPAPI/explicit ACL key protection not implemented |
 
-- **Chunking:** adaptive chunk planning (default 4/8/16 MiB planner; 2 GB/4 GB blob cap by tier).
-- **Encryption:** per-chunk AES-256-GCM with AAD; keys stored locally.
-- **Manifests:** append-only revisions in local SQLite; delete/rename publish new manifests.
-- **Caching:** verified chunks cached locally; observer can evict unpinned cache under pressure.
-- **Streaming upload mode:** optional (`streaming_upload: true`) sequential write optimization to reduce local staging for large new files.
+Also see `docs/INFRASTRUCTURE.md` and `docs/limitations.md`.
 
-## Validation
+## Verification & test evidence
 
-Evidence from this workspace (not a guarantee for every machine/account):
+Evidence from this workspace (date-stamped by local run context, not a universal guarantee):
 
-- Automated tests: `.\.venv\Scripts\python.exe -m pytest -rs -q` -> **90 passed, 2 skipped, 0 failed** (Windows run; skips were Linux FUSE / Windows symlink privilege cases).
-- Local WinFsp drive selftest: `scripts\validate_drive.py X:` -> **10/10 PASS**.
-- Real Telegram smoke validation was previously run on Windows against a private channel (`T-Drive Test`) with 1 PB virtual capacity reported and basic file/chunk/repair flows passing; observed throughput was network/account dependent (~150 KB/s in that run).
-- Real CLI captures used in docs: `docs/assets/terminal/status.txt`, `docs/assets/terminal/doctor.txt`, `docs/assets/terminal/ops-dashboard.txt`.
+- `.\.venv\Scripts\python.exe -m pytest -rs -q` -> **90 passed, 2 skipped, 0 failed** (Windows).
+  - Skips: Linux FUSE mount test; Windows symlink privilege case.
+- `scripts\validate_drive.py X:` -> **10/10 PASS** (local WinFsp selftest).
+- Real Telegram smoke validation was previously run on Windows against a private channel with basic flows passing (throughput/network/account dependent).
 
-Reproduce locally:
-```powershell
-.\.venv\Scripts\python.exe -m pytest -rs -q
-.\.venv\Scripts\python.exe scripts\validate_drive.py X:
-.\.venv\Scripts\python.exe -m tdrive.cli doctor
-```
+Older archived build report (`BUILD_TEST_RESULTS.txt`) records v1.8.0 verification at 71 passed / 2 skipped in that environment; current repo test count is 90 passed / 2 skipped.
 
-## Security & limits
+## Roadmap (honest)
 
-- **Your credentials stay local.** Telegram `api_id/api_hash`, session, DB, and keys are stored on your device.
-- **Protect local state.** Session/key files are sensitive. The app applies best-effort local file hardening; on Windows, also protect the user account/profile.
-- **No fake durability claim.** Telegram channel storage is not a guaranteed permanent backup. Use `backup-metadata` and keep independent backups.
-- **Rate limits are real.** FloodWait/backoff/pacing reduce failures but cannot remove Telegram limits.
-- **Large writes need local space.** Streaming mode helps sequential writes, but local disk headroom is still required for cache/staging/SQLite/runtime.
-- **Experimental ops layer.** Node/container/route/ops commands exist in code but should be treated as operator tooling; review security boundaries before exposing anything beyond loopback.
+**Available now:** encrypted chunked virtual drive, watchdog/rate-limit handling, verify/repair, local streaming, compute/model helpers, node/container/route/ops commands, guarded reconciliation/failover.
+
+**Planned / not yet implemented:** key rotation, orphan chunk cleanup, transfer cancel/priority UI, stronger Windows key protection (DPAPI/ACL), broader platform validation, managed ingress/auth, richer telemetry, stateful replication/migration.
 
 ## Repository layout
 
 ```text
-tdrive/                Core package (VFS, store, backends, observer, CLI, GUI, ops)
+tdrive/                Core package (VFS, store, backends, observer, CLI, GUI, nodes/ops)
 scripts/               Install/start/validation and asset generation scripts
-docs/assets/           Brand assets, diagrams, real screenshots, terminal captures
+docs/                  Infrastructure notes, limitations, and reference docs
+docs/assets/           Brand assets, diagrams, screenshots, terminal captures
 docs/brand-reference/  Supplied brand reference (logos/icons/tokens); unused screenshots trimmed
 tests/                 Pytest suite
 ```
@@ -146,13 +205,6 @@ tests/                 Pytest suite
 python -m venv .venv
 .\.venv\Scripts\pip install -e .[dev]
 .\.venv\Scripts\python.exe -m pytest -rs -q
-```
-
-Brand/diagram assets can be regenerated from source/captures:
-```powershell
-.\.venv\Scripts\python.exe scripts\generate_brand_assets.py
-.\.venv\Scripts\python.exe scripts\generate_architecture.py
-.\.venv\Scripts\python.exe scripts\render_brand_png.py
 ```
 
 ## License
