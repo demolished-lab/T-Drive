@@ -89,7 +89,7 @@ The diagram is generated from AST import relationships (`scripts/generate_archit
 
 ## Real screenshots
 
-Real Windows evidence is stored in `docs/assets/screenshots/` (Explorer mount, GUI, and CLI captures) and `docs/assets/terminal/` (command output).
+Real Windows command evidence is stored in docs/assets/terminal/ (captured status, doctor, and related CLI output).
 
 ## Quick start (Windows)
 

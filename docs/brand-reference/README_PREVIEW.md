@@ -20,7 +20,6 @@
 ## CLI in Action (Genuine Captured Output)
 
 <p align="center">
-  <img src="./screenshots/cli-demo.gif" alt="Real T-Drive v1.8.0 CLI outputs: compute-info, runtime-list, ops-dashboard, doctor" width="840">
 </p>
 
 ## Workflows

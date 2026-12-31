@@ -40,13 +40,7 @@ Typography: **Space Grotesk** (display/wordmark), **Inter** (UI/body), **JetBrai
    - `storage-write-pipeline.svg` / `.png` — Resumable chunked write & AES-256-GCM flow.
    - `workload-lifecycle.svg` / `.png` — v1.7–v1.8 placement, reconcile, drain, and 2× OFFLINE operator failover.
    - `module-dependency-graph.svg` — Layered L1–L4 module dependency map.
-6. **Genuine CLI Captures (`screenshots/`)**
-   - `cli-overview.png` — Real stdout of `tdrive compute-info` and `tdrive runtime-list`.
-   - `cli-ops-dashboard.png` — Real stdout of `tdrive ops-dashboard`.
-   - `cli-doctor.png` — Real stdout of `tdrive doctor`, `tdrive node-list`, and `tdrive route-list`.
-   - `cli-demo.gif` — Optimized animated terminal GIF cycling those genuine CLI captures.
-
 ## Honest-Claims Policy & Product UI Note
 
 - **Zero fabricated metrics**: All node counts (`3`), service counts (`12`), fake resource graphs (`98%`), and unverified compatibility claims from the concept reference were intentionally excluded.
-- **Desktop GUI vs. Web Dashboard (`tdrive/gui.py`)**: Inspection of `tdrive/gui.py` confirms the existing UI is a **Tkinter desktop window** (`860×540`, tabs: `Transfers`, `Queue`, `History`; title bar still reads `T-Drive 0.6.0`), not a dark web dashboard. No fake web UI mockup was fabricated. To capture a native screenshot of `gui.py`, run `python run_gui.py` on Windows/desktop Python with `tkinter` installed and save the capture to `screenshots/gui-desktop.png`.
+- **Desktop GUI (	drive/gui.py)**: The existing UI is a Tkinter desktop window (basic transfer/queue/history view), not a web dashboard. No fake web UI mockup is included.
