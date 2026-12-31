@@ -8,7 +8,7 @@ version = "1.8.0"
 description = "A Telegram-backed hybrid personal storage drive for Windows"
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = {text = "Personal-Use-Only"}
 dependencies = [
   "platformdirs>=4.2",
   "cryptography>=42",

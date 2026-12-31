@@ -17,7 +17,7 @@
 <p align="center">
   <img alt="Version" src="https://img.shields.io/badge/version-1.8.0-2563EB">
   <img alt="Python" src="https://img.shields.io/badge/python-%3E%3D3.11-0A1120">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-111827">
+  <img alt="License" src="https://img.shields.io/badge/license-Personal%20Use%20Only-b91c1c">
   <img alt="Tests" src="https://img.shields.io/badge/tests-90%20passed%20%2F%202%20skipped-16a34a">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20(WinFsp)%20%7C%20Linux%2FmacOS%20(FUSE)-334155">
 </p>
@@ -170,4 +170,4 @@ Brand/diagram assets can be regenerated from source/captures:
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+**Personal Use Only.** This software is licensed for use on your own personal systems only. Redistribution, hosted/service use, third-party/commercial/organizational use, and publication of modified copies are not permitted without written permission. See [LICENSE](LICENSE).

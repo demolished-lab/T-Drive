@@ -1,16 +1,24 @@
-﻿MIT License
+﻿T-Drive Personal-Use License
 
 Copyright (c) 2026 T-Drive contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is granted to you (the individual who obtained this software) to
+download, copy, and run this software on your own personal systems for your own
+personal, non-commercial use only.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+You may modify the software only for your own personal use on your own systems.
+
+You may NOT, without prior written permission from the copyright holder:
+- use this software on behalf of any other person, company, or organization;
+- provide, host, offer, or operate this software as a service for others;
+- deploy this software on shared, third-party, managed, or production systems
+  except your own personal systems;
+- redistribute, publish, sublicense, sell, rent, lease, or lend the software or
+  any modified version of it;
+- include this software or any portion of it in another product, repository,
+  distribution, or service.
+
+All rights not expressly granted are reserved.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
