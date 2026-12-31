@@ -33,7 +33,7 @@ Typography: **Space Grotesk** (display/wordmark), **Inter** (UI/body), **JetBrai
    - `compute-discovery.svg`, `container-runtime.svg`, `remote-nodes.svg`, `ingress-routes.svg`
    - `ops-health.svg`, `workload-orchestration.svg`, `operator-failover.svg`, `metadata-sqlite.svg`
 4. **Banners (`banners/`)**
-   - `readme-hero.svg` / `.png` / `.webp` (`1280×420`) — Truthful README hero with verified badges only (`v1.8.0`, `Python >=3.11`, `MIT`, `71 pass · 2 skip`).
+   - `readme-hero.svg` / `.png` / `.webp` (`1280×420`) — Truthful README hero with verified badges only (`v1.8.0`, `Python >=3.11`, `MIT`, `90 pass / 2 skip`).
    - `social-preview.svg` / `.png` / `.webp` (`1280×640`) — GitHub OpenGraph preview image.
 5. **Verified Diagrams (`diagrams/`)**
    - `architecture.svg` / `.png` — Two-plane architecture derived from AST import analysis of all 34 modules in `tdrive/`.
